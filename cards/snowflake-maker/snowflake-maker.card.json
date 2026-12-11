@@ -1,0 +1,78 @@
+{
+  "card": 1,
+  "plugin": "snowflake-maker",
+  "element": "nx-snowflake",
+  "store": "plus (nx-books/nx-snowflake-maker)",
+  "version": "1.0.0",
+  "checked": {
+    "by": "rx card verify cards/snowflake-maker/snowflake-maker.card.json",
+    "result": "cards/snowflake-maker/verify.json"
+  },
+  "discovery": {
+    "purpose": "Insert a fresh random snowflake, then try new seeds with New snowflake. Surprise me, stellar, fern and simple shapes; branch levels, spread, line width, centre detail, rotation and colour. Every snowflake has six identical, mirrored arms. Saved seeds keep artwork stable across redraws, undo, save/load and ordinary SVG or offline HTML exports. Private Edit preview with Apply/Cancel. Pure SVG, no network access or external runtime dependencies.",
+    "use_for": [
+      "TODO: a case it is the right tool for"
+    ],
+    "not_for": [
+      "TODO: a case it is not (and what to use instead)"
+    ],
+    "where": "the palette: Snowflakes ▸ Random snowflake",
+    "example": {
+      "page": "example.page.json",
+      "what": "the palette's nx-snowflake as inserted (its defaults) — TODO: replace with a real example"
+    }
+  },
+  "inputs": {
+    "properties": {},
+    "properties_note": "TODO: nx-snowflake describes no properties (describeTypes): list them here — and give the plugin a schema"
+  },
+  "layout": "TODO: how it lays out: sizes, what moves, what is fixed",
+  "persistence": {
+    "saved_as": "the nx-snowflake element's properties",
+    "round_trip": "a save keeps it (checked: rx card verify)"
+  },
+  "delivery": {
+    "editor": {
+      "supported": true,
+      "how": "TODO: how a person uses it in the editor"
+    },
+    "reader_export": {
+      "supported": "TODO: true | false | \"partly\"",
+      "how": "TODO: what a reader gets"
+    },
+    "offline": {
+      "supported": "TODO: true | false | \"partly\"",
+      "how": "asks for nothing (no permissions)"
+    }
+  },
+  "verification": {
+    "reference_document": "example.page.json",
+    "checks": "checks.mjs",
+    "renders": [
+      {
+        "id": "snowflake-maker-1",
+        "fit": "snowflake-maker-1"
+      }
+    ],
+    "render_conditions": "rx card verify: window 1300 × 900, grid and rulers off",
+    "tolerance": "at most 0.5 % of pixels differ by more than 24 in a channel",
+    "run": "rx card verify cards/snowflake-maker/snowflake-maker.card.json; after a deliberate visual change: --update",
+    "claims": "shared (rx card verify): installs, lints clean, a save, the renders, rx check, the exported reader. Own (checks.mjs, scaffolded by rx card new): its element types drawn, their schema; exported SVG; TODO: the plugin's own behaviour",
+    "not_checked_here": [
+      "TODO: what this card does not check"
+    ]
+  },
+  "limits": [
+    "TODO: what it cannot do, found while checking"
+  ],
+  "provenance": {
+    "data_in_the_figure": "TODO: what data it draws, if any",
+    "sources": "TODO: where that data comes from (and its licence)",
+    "method": "TODO: how it computes what it draws"
+  },
+  "scaffold": {
+    "by": "rx card new",
+    "when": "2026-12-11",
+    "draft_schemas": []
+  }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "title": "Snowflake Maker — card example",
+  "plugins": [
+   {
+    "full": "plus/snowflake-maker",
+    "id": "snowflake-maker"
+   }
+  ],
+  "world": {
+   "x": 0,
+   "y": 0,
+   "w": 564,
+   "h": 590
+  }
+ },
+ "layers": [
+  {
+   "id": "drawing",
+   "type": "vector-edit",
+   "config": {
+    "title": "Drawing",
+    "doc": {
+     "meta": {
+      "width": 564,
+      "height": 590,
+      "title": "Snowflake Maker — card example"
+     },
+     "defs": [],
+     "layers": [
+      {
+       "id": "l1",
+       "label": "Layer 1",
+       "visible": true,
+       "locked": false,
+       "elements": [
+        {
+         "tagName": "nx-snowflake",
+         "properties": {
+          "seed": "6gyh5k-1ykcftf",
+          "style": "random",
+          "detail": "5",
+          "spread": "0.8",
+          "stroke-width": "3.08682",
+          "color": "#287ca6",
+          "center": "hexagon",
+          "rotation": "0",
+          "x": "11.74",
+          "y": "24.71",
+          "width": "540.193",
+          "height": "540.193"
+         },
+         "children": [],
+         "id": "snowflake-maker-1"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
