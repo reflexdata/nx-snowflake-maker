@@ -11,38 +11,57 @@
   "discovery": {
     "purpose": "Insert a fresh random snowflake, then try new seeds with New snowflake. Surprise me, stellar, fern and simple shapes; branch levels, spread, line width, centre detail, rotation and colour. Every snowflake has six identical, mirrored arms. Saved seeds keep artwork stable across redraws, undo, save/load and ordinary SVG or offline HTML exports. Private Edit preview with Apply/Cancel. Pure SVG, no network access or external runtime dependencies.",
     "use_for": [
-      "TODO: a case it is the right tool for"
+      "winter artwork: greeting cards, invitations, posters, a snowy page background — snowflakes that are all different, each made in one click",
+      "a snowflake you can keep: its seed (copy it) draws the same pattern again on any page, after a save, a reload or an export",
+      "trying variations quickly: New snowflake for a fresh pattern with the same shape and colour; Stellar, Fern or Simple branches, 1–8 levels, spread, line width, centre and angle",
+      "a lesson or poster on sixfold symmetry: six identical arms, each mirrored about its axis"
     ],
     "not_for": [
-      "TODO: a case it is not (and what to use instead)"
+      "a physically accurate ice crystal (growth by temperature and humidity, plates, columns, dendrites): it is a seeded drawing, not a simulation",
+      "a snowflake you shape branch by branch: the branches come from the seed and the few settings; to edit lines one by one, Convert to path is off — draw it with the pen tools",
+      "filled or shaded snowflakes, or snow falling (animation): it draws lines in one colour, still",
+      "other symmetries (four- or eightfold stars, mandalas): use a pattern or kaleidoscope tool"
     ],
     "where": "the palette: Snowflakes ▸ Random snowflake",
     "example": {
       "page": "example.page.json",
-      "what": "the palette's nx-snowflake as inserted (its defaults) — TODO: replace with a real example"
+      "what": "eight snowflakes: one seed (frost-2026) drawn Stellar with a hexagon centre, Fern with a star centre and Simple with none; Surprise me on the seed winter; the Stellar one again, smaller and turned 30°; a sparse one (2 levels, spread 0.4) and a dense one (8 levels, spread 1, thin lines); and one in a wide 230 × 160 box"
     }
   },
   "inputs": {
-    "properties": {},
-    "properties_note": "TODO: nx-snowflake describes no properties (describeTypes): list them here — and give the plugin a schema"
+    "properties": {
+      "seed": "text — up to 128 characters (a new random one on each insert; \"winter\" if missing) — the only source of randomness: the same seed and settings draw the same snowflake",
+      "style": "choice — random | stellar | fern | simple, default \"random\" (Surprise me: one of the three picked from the seed) — the branches: 2 a level (Simple), with a spur each (Stellar), with two twigs each (Fern)",
+      "detail": "number — 1–8, default \"5\" (rounded) — branch levels along each arm",
+      "spread": "number — 0.2–1, default \"0.8\" — how far the branches reach from the spine",
+      "stroke-width": "number — 0.4–5, default \"1.6\" — line width, in the flake's own units (it scales with the box)",
+      "color": "color — default \"#287ca6\" — the lines",
+      "center": "choice — hexagon | star | none, default \"hexagon\" — the outline drawn at the middle",
+      "rotation": "number — degrees, default \"0\" — the whole flake turned"
+    },
+    "properties_note": "nx-snowflake declares no property schema (describeTypes lists none): these are read from lib/snowflake.js's normalize(), which puts a value out of range back in it (levels to 1–8, spread 0.2–1, line width 0.4–5; an unknown style → random, an unknown centre → hexagon, a width or angle that is not a number → its default)",
+    "invalid_input": {
+      "behaviour": "no error: a bad saved value is put in range or back to its default and the snowflake is drawn (checked: levels 99 → 8, an unknown shape → Surprise me, an unknown centre → Hexagon, width \"thick\" → 1.6, angle \"x\" → 0)",
+      "reported_by": "nothing: the plugin has no lint (no diagnose), so the Problems panel and rx check say nothing about it"
+    }
   },
-  "layout": "TODO: how it lays out: sizes, what moves, what is fixed",
+  "layout": "The flake is drawn in its own 212-unit square (arms 100 long from the centre), centred on the element's box and scaled by the box's shorter side, so it keeps its proportions in any box (a wide box leaves margins left and right); the line width scales with it. Inserted 280 × 280 at zoom 1, centred where it is put (the editor sizes an insert to the view). Move and resize as any shape (at least 1 × 1); rotation turns it about its centre.",
   "persistence": {
-    "saved_as": "the nx-snowflake element's properties",
-    "round_trip": "a save keeps it (checked: rx card verify)"
+    "saved_as": "an nx-snowflake element with its seed and seven settings as text (style, detail, spread, stroke-width, color, center, rotation) and its box; no geometry is stored — the arms are computed from the seed on every draw",
+    "round_trip": "a save keeps every setting verbatim, and the page opened again draws exactly the same paths (checked: rx card verify)"
   },
   "delivery": {
     "editor": {
       "supported": true,
-      "how": "TODO: how a person uses it in the editor"
+      "how": "Palette ▸ Snowflakes ▸ Random snowflake, then click the canvas: each insert gets a fresh seed. Select it: New snowflake (a new seed, the rest kept), Seed, Shape, Branch levels, Branch spread, Line width, Colour, Centre, Angle in the inspector. Edit… opens the same form beside a private preview: Apply saves it as one undo step, Cancel (or Esc) changes nothing"
     },
     "reader_export": {
-      "supported": "TODO: true | false | \"partly\"",
-      "how": "TODO: what a reader gets"
+      "supported": true,
+      "how": "plain SVG: six path arms and a centre path per flake, in a group labelled \"Sixfold snowflake\" (role img); a reader sees it with no plugin"
     },
     "offline": {
-      "supported": "TODO: true | false | \"partly\"",
-      "how": "asks for nothing (no permissions)"
+      "supported": true,
+      "how": "asks for nothing (no permissions): no data, no network, no external files"
     }
   },
   "verification": {
@@ -50,25 +69,38 @@
     "checks": "checks.mjs",
     "renders": [
       {
-        "id": "snowflake-maker-1",
-        "fit": "snowflake-maker-1"
+        "id": "snowflakes",
+        "fit": {
+          "x": 0,
+          "y": 0,
+          "w": 1020,
+          "h": 520
+        },
+        "clip": "fit"
       }
     ],
     "render_conditions": "rx card verify: window 1300 × 900, grid and rulers off",
     "tolerance": "at most 0.5 % of pixels differ by more than 24 in a channel",
     "run": "rx card verify cards/snowflake-maker/snowflake-maker.card.json; after a deliberate visual change: --update",
-    "claims": "shared (rx card verify): installs, lints clean, a save, the renders, rx check, the exported reader. Own (checks.mjs, scaffolded by rx card new): its element types drawn, their schema; exported SVG; TODO: the plugin's own behaviour",
+    "claims": "shared (rx card verify): installs, lints clean, a save, the render, rx check, the exported reader. Own (checks.mjs), read off the drawn SVG: six arms of one path turned 0–300°; each arm mirrored and inside its 60° sector; lines per arm by shape and levels (1 + levels × 2, 4, 6); Surprise me picking one of them; the spine to the tip; spread; one seed one pattern (in another box and angle), another shape another pattern; hexagon, star and no centre; centred, scaled by the shorter side, inside its box; rotation, colour, line width; a save keeps seed and settings and no geometry; the exported SVG; a reload draws the same paths; bad saved values put in range with nothing said (no lint); the palette's insert with fresh seeds; New snowflake and undo; Edit… preview, Cancel, Apply (levels kept to 8) and undo",
     "not_checked_here": [
-      "TODO: what this card does not check"
+      "the inspector's own fields one by one (Seed, Branch spread, Line width, Centre, Angle): only through Edit…, which shows the same form",
+      "moving and resizing by mouse (applyDrag, applyResize: checked by the store's unit tests)",
+      "the offline HTML export (rx card verify's exported reader is its own export; npm run test:browser opens an offline HTML export)",
+      "that every seed gives a different pattern: the store's unit test draws 50 seeds and finds 50 patterns"
     ]
   },
   "limits": [
-    "TODO: what it cannot do, found while checking"
+    "no lint and no property schema: a bad or out-of-range saved value is silently put in range, and agents or rx check cannot tell a page's values are wrong",
+    "a pattern depends on the seed and every setting: changing the shape, levels or spread draws a different snowflake from the same seed (only size, colour, line width, centre and angle leave it alone)",
+    "Surprise me picks the shape from the seed, and the inspector still shows Surprise me: to keep the shape it chose when changing the seed, pick that shape",
+    "one colour, lines only (no fill, no gradient); the six arms are always identical",
+    "the line width is in the flake's own units, so it grows and shrinks with the box"
   ],
   "provenance": {
-    "data_in_the_figure": "TODO: what data it draws, if any",
-    "sources": "TODO: where that data comes from (and its licence)",
-    "method": "TODO: how it computes what it draws"
+    "data_in_the_figure": "none: each snowflake is computed from its seed and settings — no data",
+    "sources": "the plugin's own seeded generator (FNV-1a hash of the seed, then a mulberry32-style random stream); the example page's seeds and settings are ours (public domain). The plugin is BSD-3-Clause",
+    "method": "one arm is drawn in a mirrored 60° sector: a spine 100 long, then per level a pair of branches (placed and sized from the seed, scaled by spread), with a stellar spur or two fern twigs on each; that arm is drawn six times, turned by 60°, around a hexagon or star centre; the whole fitted to the box's shorter side and turned by rotation"
   },
   "scaffold": {
     "by": "rx card new",
